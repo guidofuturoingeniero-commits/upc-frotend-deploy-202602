@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: upc-frotend-deploy-202602
+    runtime: node
+    plan: free
+    buildCommand: npm ci --legacy-peer-deps && npm run build
+    startCommand: npm run serve:ssr:angular-upc-frontend-2026
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0

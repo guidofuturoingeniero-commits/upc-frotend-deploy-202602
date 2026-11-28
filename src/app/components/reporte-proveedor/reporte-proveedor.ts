@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, ViewChildren, QueryList, Inject, PLATFORM_ID } from '@angular/core';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { ProveedorService } from '../../services/proveedor-service';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -23,7 +24,7 @@ import { BaseChartDirective } from 'ng2-charts';
     templateUrl: './reporte-proveedor.html',
     styleUrls: ['./reporte-proveedor.css']
 })
-export class ReporteProveedor implements OnInit, AfterViewInit {
+export class ReporteProveedor implements OnInit, AfterViewInit, OnDestroy {
 
     // Usar ViewChildren para capturar todos los gráficos
     @ViewChildren(BaseChartDirective) charts!: QueryList<BaseChartDirective>;
@@ -34,7 +35,15 @@ export class ReporteProveedor implements OnInit, AfterViewInit {
     hasMesData: boolean = false;
     hasTipoData: boolean = false;
 
-    constructor(private service: ProveedorService) {}
+    private readonly isBrowser: boolean;
+    private readonly resizeListener = () => this.updateCharts();
+
+    constructor(
+        private service: ProveedorService,
+        @Inject(PLATFORM_ID) platformId: object
+    ) {
+        this.isBrowser = isPlatformBrowser(platformId);
+    }
 
     ngOnInit() {
         this.cargarPais();
@@ -44,15 +53,19 @@ export class ReporteProveedor implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() {
-        // Forzar actualización de los gráficos después de que la vista se renderice
+        if (!this.isBrowser) return;
+
         setTimeout(() => {
             this.updateCharts();
-        }, 500); // Reducir a 500ms en lugar de 8000ms
+        }, 500);
 
-        // También forzar actualización cuando cambie el tamaño de la ventana
-        window.addEventListener('resize', () => {
-            this.updateCharts();
-        });
+        window.addEventListener('resize', this.resizeListener);
+    }
+
+    ngOnDestroy(): void {
+        if (this.isBrowser) {
+            window.removeEventListener('resize', this.resizeListener);
+        }
     }
 
     // Método para actualizar todos los gráficos
