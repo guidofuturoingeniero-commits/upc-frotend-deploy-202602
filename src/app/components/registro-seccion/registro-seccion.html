@@ -1,0 +1,46 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary"><span>Registro de Sección</span></mat-toolbar>
+  <form [formGroup]="form" (ngSubmit)="registrar()" class="form-grid" autocomplete="off">
+    <mat-form-field>
+      <mat-label>Curso</mat-label>
+      <mat-select formControlName="curso">
+        <mat-option *ngFor="let curso of cursos" [value]="curso.idCurso">{{ curso.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Profesor</mat-label>
+      <mat-select formControlName="profesor">
+        <mat-option *ngFor="let profesor of profesores" [value]="profesor.idProfesor">
+          {{ profesor.codigoProfesor }} - {{ profesor.especialidad }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Periodo académico</mat-label>
+      <mat-select formControlName="periodo">
+        <mat-option *ngFor="let periodo of periodos" [value]="periodo.idDataCatalogo">{{ periodo.descripcion }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Jornada</mat-label>
+      <mat-select formControlName="jornada">
+        <mat-option *ngFor="let jornada of jornadas" [value]="jornada.idDataCatalogo">{{ jornada.descripcion }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Aula</mat-label>
+      <input matInput formControlName="aula" maxlength="20" placeholder="Ej. Lab 301">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option value="1">Activo</mat-option>
+        <mat-option value="0">Inactivo</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <div class="grid-full">
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Registrar sección</button>
+    </div>
+  </form>
+</div>

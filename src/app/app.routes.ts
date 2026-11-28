@@ -13,6 +13,9 @@ import { RegistroUsuario } from './components/registro-usuario/registro-usuario'
 import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
 import { TransaccionCompras } from './components/transaccion-compras/transaccion-compras';
 import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
+import { RegistroSeccion } from './components/registro-seccion/registro-seccion';
+import { ConsultaSeccion } from './components/consulta-seccion/consulta-seccion';
+import { ReporteSeccion } from './components/reporte-seccion/reporte-seccion';
 import { ReporteProveedor } from './components/reporte-proveedor/reporte-proveedor';
 
 
@@ -60,4 +63,12 @@ export const routes: Routes = [
     //npm install jspdf jspdf-autotable xlsx  
     //npm ls jspdf jspdf-autotable xlsx
     { path: 'reporteProveedorTabla', component: ReporteProveedorTabla },
+    { path: 'registroSeccion', component: RegistroSeccion },
+    { path: 'consultaSeccion', component: ConsultaSeccion },
+    { path: 'reporteSeccion', component: ReporteSeccion },
+
+    // Compatibilidad con las rutas antiguas guardadas en el backend/BD
+    { path: 'crudUsuario', redirectTo: 'registroUsuario', pathMatch: 'full' },
+    { path: 'crudCurso', redirectTo: 'registroSeccion', pathMatch: 'full' },
+    { path: 'registroMatricula', redirectTo: 'consultaSeccion', pathMatch: 'full' },
 ];

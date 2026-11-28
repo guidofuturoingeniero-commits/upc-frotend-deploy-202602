@@ -23,14 +23,14 @@
 
         <ng-container *ngIf="isLogged">
           <li class="nav-item dropdown" *ngFor="let g of grupos">
-            <a class="nav-link app-link dropdown-toggle"
-               href="#"
+            <button class="nav-link app-link dropdown-toggle btn btn-link"
+               type="button"
                [id]="'dropdown' + g.id"
                role="button"
                data-bs-toggle="dropdown"
                aria-expanded="false">
               <i class="fas" [ngClass]="g.icono"></i> {{ g.titulo }}
-            </a>
+            </button>
 
             <div class="dropdown-menu app-dropdown" [attr.aria-labelledby]="'dropdown' + g.id">
               <h6 class="dropdown-header">{{ g.titulo }}</h6>
