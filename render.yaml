@@ -1,10 +1,9 @@
-services:
-  - type: web
-    name: upc-frotend-deploy-202602
-    runtime: node
-    plan: free
+staticSites:
+  - name: upc-frotend-deploy-202602
+    branch: master
     buildCommand: npm ci --legacy-peer-deps && npm run build
-    startCommand: npm run serve:ssr:angular-upc-frontend-2026
-    envVars:
-      - key: NODE_VERSION
-        value: 22.12.0
+    publishPath: dist/angular-upc-frontend-2026/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
