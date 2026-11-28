@@ -1,7 +1,7 @@
 staticSites:
   - name: upc-frotend-deploy-202602
     branch: master
-    buildCommand: npm ci --legacy-peer-deps && npm run build
+    buildCommand: npm ci && npm run build -- --configuration production
     publishPath: dist/angular-upc-frontend-2026/browser
     routes:
       - type: rewrite
